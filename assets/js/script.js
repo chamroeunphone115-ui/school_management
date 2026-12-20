@@ -1,0 +1,1 @@
+document.addEventListener('submit',e=>{if(e.target.dataset.confirm&&!confirm(e.target.dataset.confirm))e.preventDefault();});

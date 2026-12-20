@@ -1,0 +1,10 @@
+CREATE DATABASE IF NOT EXISTS school_management CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE school_management;
+CREATE TABLE users(id INT AUTO_INCREMENT PRIMARY KEY,full_name VARCHAR(150) NOT NULL,email VARCHAR(150) UNIQUE NOT NULL,password_hash VARCHAR(255) NOT NULL,role ENUM('admin','teacher','staff') DEFAULT 'staff',status ENUM('active','inactive') DEFAULT 'active',created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE students(id INT AUTO_INCREMENT PRIMARY KEY,student_code VARCHAR(30) UNIQUE NOT NULL,full_name VARCHAR(150) NOT NULL,gender ENUM('Male','Female','Other') NOT NULL,date_of_birth DATE NULL,phone VARCHAR(30),email VARCHAR(150) UNIQUE,class_name VARCHAR(80),created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE teachers(id INT AUTO_INCREMENT PRIMARY KEY,teacher_code VARCHAR(30) UNIQUE NOT NULL,full_name VARCHAR(150) NOT NULL,email VARCHAR(150),phone VARCHAR(30),created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE classes(id INT AUTO_INCREMENT PRIMARY KEY,class_name VARCHAR(80) NOT NULL,grade_level VARCHAR(50) NOT NULL,room VARCHAR(50) NOT NULL);
+CREATE TABLE subjects(id INT AUTO_INCREMENT PRIMARY KEY,subject_code VARCHAR(30) UNIQUE NOT NULL,subject_name VARCHAR(120) NOT NULL,description TEXT);
+CREATE TABLE attendance(id INT AUTO_INCREMENT PRIMARY KEY,student_id INT NOT NULL,attendance_date DATE NOT NULL,status ENUM('Present','Absent','Late') NOT NULL,UNIQUE KEY one_student_day(student_id,attendance_date),FOREIGN KEY(student_id) REFERENCES students(id) ON DELETE CASCADE);
+CREATE TABLE grades(id INT AUTO_INCREMENT PRIMARY KEY,student_id INT NOT NULL,subject_name VARCHAR(120) NOT NULL,term VARCHAR(80) NOT NULL,score DECIMAL(5,2) NOT NULL,FOREIGN KEY(student_id) REFERENCES students(id) ON DELETE CASCADE);
+INSERT INTO users(full_name,email,password_hash,role,status) VALUES('School Administrator','admin@school.com','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','admin','active') ON DUPLICATE KEY UPDATE email=email;
